@@ -4,7 +4,7 @@
 export const PLATFORM_URL = "https://sinc-platform.vercel.app/login";
 
 /** The production address. Canonical links, the sitemap and structured data are built from it. */
-export const SITE_URL = "https://web.sincommunity.in";
+export const SITE_URL = "https://www.sincommunity.in"; // Vercel redirects sincommunity.in here
 
 export const SITE = {
   name: "SINC",
@@ -13,8 +13,8 @@ export const SITE = {
   message: "Connect. Collaborate. Innovate.",
   /** other names people search for; used in structured data so Google connects them to this site */
   // in order of preference (Google's site-name guidance reads alternateName this way)
-  alternateNames: ["Society for Innovation, Network & Collaboration", "SINC Community", "sincommunity"],
-  domain: "web.sincommunity.in",
+  alternateNames: ["Society for Innovation, Network & Collaboration", "SINC Community", "sincommunity", "sincommunity.in"],
+  domain: "sincommunity.in",
   /** public contact address for SINC (supplied by SINC) */
   email: "contact@sincommunity.in",
   /** SINC is incubated at the founder's university campus (supplied by SINC) */

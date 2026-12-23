@@ -110,13 +110,13 @@ To show the full story again to everyone (for example after changing it), change
 | anything else | The SINC 404 page, served with a real 404 status |
 
 `npm run build` writes each page as its own HTML file (`dist/about.html` and so on) with its own title, description,
-canonical link (`https://web.sincommunity.in/...`), social sharing tags and structured data, plus `dist/sitemap.xml`,
+canonical link (`https://www.sincommunity.in/...`), social sharing tags and structured data, plus `dist/sitemap.xml`,
 `dist/robots.txt` and `dist/llms.txt` (a plain-text summary of SINC and its pages for AI tools, generated from the same data). `vercel.json` serves them at clean addresses (`/about`), redirects `/about/` and
 `/about.html` to `/about`, redirects `/founder` to `/leadership/elango-s`, and caches the hashed files in `assets/` for a year.
 
 ### Production domain setup
 
-The canonical production URL is `https://web.sincommunity.in`. Add this domain to the Vercel project,
+The canonical production URL is `https://www.sincommunity.in`. Add this domain to the Vercel project,
 apply the DNS record values Vercel provides, and wait for its domain and HTTPS certificate checks to pass.
 The app links to sign-in on the separate SINC platform; update that platform's trusted origins and any
 OAuth, verification, password-reset or invitation callback settings there if they reference the old site
