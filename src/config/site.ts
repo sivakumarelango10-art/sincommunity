@@ -35,6 +35,8 @@ export const SITE = {
   links: {
     join: PLATFORM_URL,
     login: PLATFORM_URL,
+    /** the private workspace of the SINC team, a product of SINC */
+    teamSinc: "https://team.sincommunity.in/",
   },
   /** Verified social accounts only (supplied by SINC). Add more here when they exist. */
   social: {

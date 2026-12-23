@@ -73,6 +73,12 @@ export function SiteFooter({ onReplay, onHome = true }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href={SITE.links.teamSinc} target="_blank" rel="noopener noreferrer">
+                  TeamSinc <IconArrowUpRight /> <span className="footer__handle">team workspace</span>
+                  <span className="sr-only">(opens TeamSinc in a new tab)</span>
+                </a>
+              </li>
+              <li>
                 <a href={SITE.social.instagram.url} target="_blank" rel="noopener noreferrer">
                   <IconInstagram /> Instagram <span className="footer__handle">{SITE.social.instagram.handle}</span>
                   <span className="sr-only">(opens Instagram in a new tab)</span>
