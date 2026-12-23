@@ -47,7 +47,7 @@
 .note-card { padding: var(--space-6); border-radius: var(--radius-xl); background: var(--navy); color: #fff; }
 .note-card .page-kicker { color: #a9c1ff; }
 .note-card ul { display: flex; flex-direction: column; gap: var(--space-3); }
-.note-card li { padding-left: 22px; position: relative; line-height: 1.5; }
+.note-card li { padding-left: 22px; position: relative; line-height: 1.5; overflow-wrap: anywhere; }
 .note-card li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: #6e98ff; }
 .note-card--plain { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 .note-card--plain .page-kicker { color: var(--blue); }

@@ -334,6 +334,7 @@ export function IntroStory({ open, onHandoff, onClose }: IntroProps) {
   const g = geo;
   return (
     <dialog ref={dialog} className="intro" aria-labelledby="intro-title" aria-describedby="intro-live"
+      onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); finish("skip"); } }}
       onCancel={(e) => { e.preventDefault(); finish("skip"); }}>
       <div className="intro__top">
         <p className="intro__kicker">Our story</p>

@@ -41,6 +41,7 @@ function PortraitViewer({ member, onClose }: { member: TeamMember | null; onClos
 
   return (
     <dialog ref={ref} className="viewer" aria-labelledby="viewer-name"
+      onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); onClose(); } }}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       {member && (
