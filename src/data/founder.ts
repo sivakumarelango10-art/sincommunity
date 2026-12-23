@@ -48,7 +48,7 @@ export const FOUNDER = {
   education: ["B.Tech, Computer Science and Engineering (AI & ML), Yenepoya (Deemed-to-be University), Bengaluru Campus (current student)"] as string[],
   projects: [
     { name: "KalviLearn", text: "A coding learning and practice platform with structured modules, a browser code editor for Python, C++, Java and JavaScript, automated test-case evaluation, progress tracking and role-based access for admins, campus managers, mentors and students." },
-    { name: "TeamSync Workspace", text: "A collaborative project management platform for creating workspaces, managing team members, organising projects, assigning tasks and tracking progress." },
+    { name: "TeamSinc", text: "A collaborative project management platform for creating workspaces, managing team members, organising projects, assigning tasks and tracking progress." },
     { name: "SmartTravel", text: "A full-stack travel booking platform with flight and hotel search, live flight tracking, seat and room selection, payments, cancellations and real-time updates, built with React, TypeScript, Spring Boot and MongoDB." },
     { name: "Zyrocore", text: "An e-commerce platform for an Indian streetwear brand, with size-based inventory, cart, secure checkout, Razorpay payments and an admin dashboard." },
   ] as Project[],
