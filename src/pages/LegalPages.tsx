@@ -39,7 +39,7 @@ export function PrivacyPage({ route }: { route: RouteMeta }) {
 
         <h2>The SINC platform and other links</h2>
         <p>
-          “Join SINC” and “Log In” open the SINC platform at sinc-platform.vercel.app, which is a separate service. Any
+          “Join SINC” and “Log In” open the SINC platform at web.sincommunity.in, which is a separate service. Any
           information you give when you create an account or sign in is handled there, not on this website.
         </p>
         <p>
@@ -82,7 +82,7 @@ export function TermsPage({ route }: { route: RouteMeta }) {
 
         <h2>The SINC platform</h2>
         <p>
-          “Join SINC” and “Log In” open the SINC platform at sinc-platform.vercel.app, a separate service. Any terms
+          “Join SINC” and “Log In” open the SINC platform at web.sincommunity.in, a separate service. Any terms
           shown on the platform apply to your use of it.
         </p>
 

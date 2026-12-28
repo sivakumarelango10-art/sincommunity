@@ -2,7 +2,7 @@
 
 **Society for Innovation, Network & Collaboration** — *Where Ambition Finds Its People.*
 
-The public brand and community website for SINC. Built with React, Vite, TypeScript and GSAP (ScrollTrigger, SplitText, DrawSVG). Every "Join SINC" and "Log In" action opens the existing SINC platform at <https://sinc-platform.vercel.app/login>, which handles sign-up and sign-in.
+The public brand and community website for SINC. Built with React, Vite, TypeScript and GSAP (ScrollTrigger, SplitText, DrawSVG). Every "Join SINC" action opens the SINC platform at <https://web.sincommunity.in>; every "Log In" action opens <https://web.sincommunity.in/login>.
 
 ---
 
