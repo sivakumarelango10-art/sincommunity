@@ -238,5 +238,29 @@
         "bottom": 1090
       }
     }
+  },
+  "gopika-s": {
+    "source": "gopika-s.webp",
+    "width": 960,
+    "height": 1280,
+    "face": {
+      "x": 0.615,
+      "y": 0.42,
+      "headHeight": 0.27
+    },
+    "crops": {
+      "portrait": {
+        "left": 180,
+        "top": 200,
+        "right": 960,
+        "bottom": 1175
+      },
+      "square": {
+        "left": 245,
+        "top": 265,
+        "right": 935,
+        "bottom": 955
+      }
+    }
   }
 }

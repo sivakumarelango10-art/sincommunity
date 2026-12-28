@@ -23,7 +23,7 @@ const SCENE_TEXT = [
   `SINC. ${SITE.tagline}`,
 ];
 /* the founder sits at the centre of the portrait arc */
-const ORDER = ["karmjith", "vaishnavi-m", "aaditya-r-m", "dhakshatha", "elango-s", "meghana-p-banda", "ishita-das", "mohana-priya-g", "dhanusri-t", "prajith"];
+const ORDER = ["karmjith", "vaishnavi-m", "aaditya-r-m", "dhakshatha", "gopika-s", "elango-s", "meghana-p-banda", "ishita-das", "mohana-priya-g", "dhanusri-t", "prajith"];
 const PEOPLE = ORDER.map((id) => TEAM.find((m) => m.id === id)!);
 const N = PEOPLE.length;
 const MID = (N - 1) / 2; // centre of the arc (between two portraits when the count is even)

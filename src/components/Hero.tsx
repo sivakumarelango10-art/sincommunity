@@ -14,7 +14,7 @@ const pick = (ids: string[]) => ids.map((id) => TEAM.find((m) => m.id === id)).f
     around him (left: co-founders and founding advisor, right: the team), so nobody appears twice. */
 const FOUNDER = pick(["elango-s"])[0];
 const LEFT = pick(["karmjith", "prajith", "aaditya-r-m"]);
-const RIGHT = pick(["dhanusri-t", "vaishnavi-m", "meghana-p-banda", "dhakshatha", "ishita-das", "mohana-priya-g"]);
+const RIGHT = pick(["dhanusri-t", "vaishnavi-m", "meghana-p-banda", "dhakshatha", "ishita-das", "mohana-priya-g", "gopika-s"]);
 const PORTRAIT_SIZES = "(min-width: 960px) 160px, 30vw";
 
 /* one rhythm for both frames: they take turns, each change completes before the next begins */
