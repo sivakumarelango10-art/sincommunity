@@ -1,7 +1,8 @@
 /**
  * Central site configuration. Edit links, brand text and storage keys here.
  */
-export const PLATFORM_URL = "https://sinc-platform.vercel.app/login";
+export const JOIN_URL = "https://web.sincommunity.in";
+export const LOGIN_URL = "https://web.sincommunity.in/login";
 
 /** The production address. Canonical links, the sitemap and structured data are built from it. */
 export const SITE_URL = "https://www.sincommunity.in"; // Vercel redirects sincommunity.in here
@@ -31,10 +32,10 @@ export const SITE = {
   /** one-line definition used in copy and structured data */
   definition: "SINC is a technology-focused community and collaboration ecosystem where ambitious people connect, collaborate, learn, build and grow together.",
   belief: "No one should have to pursue their ambitions alone.",
-  /** Every "Join SINC" and "Log in" action opens the existing SINC platform (it offers both sign-up and sign-in). */
+  /** Every "Join SINC" action opens JOIN_URL; every "Log in" action opens LOGIN_URL. */
   links: {
-    join: PLATFORM_URL,
-    login: PLATFORM_URL,
+    join: JOIN_URL,
+    login: LOGIN_URL,
     /** the private workspace of the SINC team, a product of SINC */
     teamSinc: "https://team.sincommunity.in/",
   },
