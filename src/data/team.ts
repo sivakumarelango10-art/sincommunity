@@ -31,6 +31,7 @@ export const TEAM: TeamMember[] = [
   { id: "ishita-das", name: "Ishita Das", role: "Designer", group: "team", focus: "50% 25%" },
   { id: "mohana-priya-g", name: "Mohana Priya G", role: "Designer", group: "team", focus: "50% 30%" },
   { id: "dhanusri-t", name: "Dhanusri T", role: "Tester & Developer", group: "team", focus: "50% 30%" },
+  { id: "gopika-s", name: "Gopika S", role: "Developer, Social Media & Content", group: "team", focus: "50% 30%" },
 ];
 
 /** bump after replacing any photo, so browsers fetch the new images instead of cached ones */
