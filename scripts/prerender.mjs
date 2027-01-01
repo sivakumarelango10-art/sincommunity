@@ -26,7 +26,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = ROUTES.filter((r) => r.indexable).map((r) => [
   "  <url>",
   `    <loc>${SITE_URL}${r.path === "/" ? "/" : r.path}</loc>`,
-  `    <lastmod>${today}</lastmod>`,
+  `    <lastmod>${r.lastmod ?? today}</lastmod>`,
   r.changefreq ? `    <changefreq>${r.changefreq}</changefreq>` : null,
   r.priority != null ? `    <priority>${r.priority.toFixed(1)}</priority>` : null,
   ...(r.images ?? []).map((img) => `    <image:image><image:loc>${SITE_URL}${img}</image:loc></image:image>`),

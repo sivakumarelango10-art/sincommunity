@@ -1,0 +1,84 @@
+/* ---------------------------------------------------------------- product directory and product pages
+   SINC's products share one emblem in different colours. Each product's ground takes the colour of its own
+   logo; everything else is the same, so they read as one family. */
+.product--blue { --ground: #e3ecff; --ground-edge: #c9d9ff; }
+.product--ink { --ground: #e4e6eb; --ground-edge: #cfd3db; }
+.product--red { --ground: #ffe6e4; --ground-edge: #ffcfcb; }
+
+.page--products .page-cta { margin-top: clamp(3rem, 6vw, 5rem); }
+
+.product-intro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4) clamp(2rem, 6vw, 6rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.product-logo { flex: none; display: block; padding: 8px; border-radius: 22%; background: var(--white); box-shadow: var(--shadow-s); }
+
+/* screenshots keep their shape while they load */
+.product-shot { min-width: 0; }
+.product-shot picture { display: block; overflow: hidden; border-radius: var(--radius-m); border: 1px solid var(--ground-edge, var(--border)); background: var(--surface-2); box-shadow: var(--shadow-m); }
+.product-shot img { width: 100%; height: auto; }
+.product-shot figcaption { margin-top: var(--space-3); color: var(--text-soft); font-size: var(--fs-small); font-weight: 600; }
+
+/* directory */
+.product-list { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.product-card {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: var(--ground);
+}
+.product-card__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); min-width: 0; }
+.product-card__head { display: flex; align-items: center; gap: var(--space-4); }
+.product-card__name { font-size: var(--fs-h3); letter-spacing: -0.03em; }
+.product-card__name a { text-decoration: none; }
+.product-card__name a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.product-card__category { margin-top: var(--space-1); color: var(--text-soft); font-weight: 700; font-size: var(--fs-small); }
+.product-card__summary { max-width: 46ch; font-size: var(--fs-lead); line-height: 1.55; }
+.product-card .product-shot picture { transition: transform var(--dur-base) var(--ease-out); }
+.product-card:hover .product-shot picture { transform: translateY(-4px); }
+
+.product-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: var(--fs-small); }
+.product-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+.product-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.product-links__more { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.product-links__more .text-link { text-decoration: underline; text-decoration-color: var(--text-faint); text-decoration-thickness: 1px; text-underline-offset: 6px; background: none; }
+.product-links__more .text-link:hover { text-decoration-color: currentColor; }
+.product-links__note { color: var(--text-soft); font-weight: 600; font-size: var(--fs-small); }
+.product-links .btn-ghost { --btn-bg: var(--white); }
+
+/* one product */
+.product-hero { display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
+.product-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.product-hero__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
+.product-hero__name h1 { font-size: var(--fs-display); letter-spacing: var(--tracking-display); line-height: 1.02; }
+.product-hero__tagline { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); letter-spacing: -0.025em; line-height: 1.2; }
+.product-hero .lead { max-width: 62ch; }
+.product-hero > .product-shot { padding: clamp(0.75rem, 4vw, 4rem) clamp(0.75rem, 4vw, 4rem) 0; border-radius: var(--radius-xl); background: var(--ground); overflow: hidden; }
+.product-hero > .product-shot picture { border-bottom: 0; border-radius: var(--radius-m) var(--radius-m) 0 0; }
+
+.product-facts { display: grid; margin-top: var(--space-6); border-top: 1px solid var(--border); }
+.product-facts > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.product-facts dt { font-weight: 700; }
+.product-facts dd { margin: 0; color: var(--text-soft); overflow-wrap: anywhere; }
+
+.product-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) clamp(1rem, 2.5vw, 2rem); margin-top: var(--space-6); }
+.product-note { margin-top: var(--space-5); color: var(--text-faint); font-size: var(--fs-small); }
+
+.product-people { display: grid; gap: var(--space-5); }
+.product-people dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.015em; }
+.product-people dd { margin: var(--space-1) 0 0; color: var(--text-soft); font-size: var(--fs-lead); line-height: 1.55; }
+
+.product-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); width: 100%; }
+.product-related a { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--white); text-decoration: none; transition: border-color var(--dur-fast); }
+.product-related a:hover { border-color: var(--blue); }
+.product-related strong { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.product-related a > span > span { color: var(--text-soft); font-size: var(--fs-small); font-weight: 600; }
+
+@media (max-width: 899px) {
+  .product-intro, .product-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .product-gallery { grid-template-columns: minmax(0, 1fr); }
+  .product-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .product-card { border-radius: var(--radius-l); }
+  .product-links > .btn { flex: 1 1 auto; padding-inline: 16px; }
+  /* the tall phone screenshots: show the top part, so a card still fits on the screen */
+  .product-card .product-shot img, .product-hero > .product-shot img, .product-gallery img { aspect-ratio: 1; object-fit: cover; object-position: top; }
+}

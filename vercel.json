@@ -48,6 +48,16 @@
       "source": "/founder",
       "destination": "/leadership/elango-s",
       "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "/product/:slug",
+      "permanent": true
     }
   ]
 }

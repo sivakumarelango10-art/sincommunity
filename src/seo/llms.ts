@@ -5,6 +5,7 @@
  */
 import { SITE, SITE_URL } from "../config/site";
 import { LEADERS } from "../data/leadership";
+import { PRODUCTS, productPath } from "../data/products";
 import { ROUTES } from "./routes";
 
 export function llmsTxt(): string {
@@ -19,6 +20,10 @@ export function llmsTxt(): string {
     "",
     "## Leadership",
     ...LEADERS.map((l) => link(l.path, `${l.member.name} – ${l.member.role}`, l.summary)),
+    "",
+    "## Products",
+    link("/product", "Our Products", page("products").description),
+    ...PRODUCTS.map((p) => link(productPath(p), p.name, `${p.shortDescription}${p.websiteUrl ? ` Official address: ${p.websiteUrl}` : ""}`)),
     "",
     "## Pages",
     link("/", "Home", page("home").description),
