@@ -6,9 +6,10 @@
 import { SITE, SITE_URL } from "../config/site";
 import { FOUNDER } from "../data/founder";
 import { TEAM, type TeamMember } from "../data/team";
+import { PRODUCTS, PRODUCTS_PATH, productImage, productPath, type Product } from "../data/products";
 import { LEADERS, FOUNDER_PATH, leaderForMember, type Leader } from "../data/leadership";
 
-export type RouteId = "home" | "about" | "leadership" | "leader" | "team" | "contact" | "privacy" | "terms" | "not-found";
+export type RouteId = "home" | "about" | "leadership" | "leader" | "team" | "products" | "product" | "contact" | "privacy" | "terms" | "not-found";
 
 export interface RouteMeta {
   id: RouteId;
@@ -24,6 +25,10 @@ export interface RouteMeta {
   parent?: RouteId;
   /** leadership profile pages: whose profile */
   leaderSlug?: string;
+  /** product pages: which product */
+  productSlug?: string;
+  /** sitemap date, where the content has its own (otherwise the build date) */
+  lastmod?: string;
   indexable: boolean;
   ogType?: "website" | "profile";
   ogImage?: { path: string; width: number; height: number; alt: string };
@@ -74,6 +79,22 @@ export const ROUTES: RouteMeta[] = [
     description: "The people building SINC: founder Elango S, co-founders Karmjit SG and Prajith P, founding advisor Aaditya R M, and the SINC team.",
   },
   {
+    id: "products", path: PRODUCTS_PATH, file: "product.html", crumb: "Products", indexable: true, changefreq: "monthly", priority: 0.9,
+    lastmod: PRODUCTS.map((p) => p.lastUpdated).sort().at(-1),
+    title: "SINC Products | Official Products by SINC",
+    description: "Explore SINC products, including SINC App, TeamSINC and SINCLearn. Discover our digital products, their features and official links.",
+    ogImage: { path: productImage("sinc-products-og.jpg"), width: 1200, height: 630, alt: `The logos of ${PRODUCTS.map((p) => p.name).join(", ")}` },
+    images: PRODUCTS.map((p) => productImage(`${p.slug}-logo-256.webp`)),
+  },
+  ...PRODUCTS.map((p): RouteMeta => ({
+    id: "product", productSlug: p.slug, path: productPath(p), file: `${productPath(p).slice(1)}.html`, crumb: p.name, parent: "products",
+    indexable: true, changefreq: "monthly", priority: 0.8, lastmod: p.lastUpdated,
+    title: p.seoTitle,
+    description: p.seoDescription,
+    ogImage: { path: productImage(`${p.slug}-og.jpg`), width: 1200, height: 630, alt: `${p.name} by SINC` },
+    images: [productImage(`${p.slug}-logo-256.webp`), ...productShots(p)],
+  })),
+  {
     id: "contact", path: "/contact", file: "contact.html", crumb: "Contact", indexable: true, changefreq: "yearly", priority: 0.5,
     title: "Contact SINC | Technology Community",
     description: "Contact SINC by email or Instagram. SINC is incubated at Yenepoya (Deemed-to-be University), Bengaluru Campus, Bengaluru, Karnataka.",
@@ -106,6 +127,11 @@ function leaderImageSize(l: Leader) {
   return { width, height };
 }
 
+/** the product's cover image and screenshots at full size */
+function productShots(p: Product): string[] {
+  return [p.coverImage, ...(p.screenshots ?? [])].flatMap((s) => (s ? [productImage(`${s.image}-1600.webp`)] : []));
+}
+
 export const routeById = (id: RouteId) => ROUTES.find((r) => r.id === id)!;
 
 export const routeByPath = (pathname: string): RouteMeta => {
@@ -119,7 +145,12 @@ export const absolute = (p: string) => `${SITE_URL}${p === "/" ? "/" : p}`;
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const personId = (l: Leader) => `${absolute(l.path)}#person`;
+const productId = (p: Product) => `${absolute(productPath(p))}#product`;
 const FOUNDER_ID = `${absolute(FOUNDER_PATH)}#person`;
+
+function website() {
+  return { "@type": "WebSite", "@id": SITE_ID, url: absolute("/"), name: SITE.name, alternateName: SITE.alternateNames, publisher: { "@id": ORG_ID }, inLanguage: "en" };
+}
 
 function organization() {
   return {
@@ -214,6 +245,28 @@ function webPage(r: RouteMeta, type = "WebPage", extra: Record<string, unknown> 
   };
 }
 
+/** a product as a SoftwareApplication: only details shown on its page (no prices, ratings or download counts) */
+function softwareApplication(p: Product) {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": productId(p),
+    name: p.name,
+    ...(p.alternateNames ? { alternateName: p.alternateNames } : {}),
+    description: p.shortDescription,
+    ...(p.websiteUrl ? { url: p.websiteUrl } : {}),
+    applicationCategory: p.applicationCategory,
+    operatingSystem: "Web",
+    image: absolute(productImage(`${p.slug}-logo-256.webp`)),
+    ...(productShots(p).length ? { screenshot: productShots(p).map(absolute) } : {}),
+    featureList: p.features.map((f) => f.title),
+    ...(p.documentationUrl ? { softwareHelp: { "@type": "CreativeWork", url: p.documentationUrl } } : {}),
+    ...(p.githubUrl ? { sameAs: [p.githubUrl] } : {}),
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@id": `${absolute(productPath(p))}#webpage` },
+  };
+}
+
 export function crumbTrail(r: RouteMeta): { name: string; path: string }[] {
   const trail = [{ name: "Home", path: "/" }];
   if (r.parent) { const p = routeById(r.parent); trail.push({ name: p.crumb!, path: p.path }); }
@@ -235,10 +288,10 @@ export function structuredData(r: RouteMeta): object | null {
   if (r.id === "home") {
     // the founder's general portrait, shown on the home page (his named profile photo stays on his profile)
     const founderPhoto = { "@type": "ImageObject", url: absolute("/images/team/elango-s-portrait-800.webp"), width: 664, height: 830, caption: "Elango S, Founder of SINC" };
-    graph.push(organization(), { "@type": "WebSite", "@id": SITE_ID, url: absolute("/"), name: SITE.name, alternateName: SITE.alternateNames, publisher: { "@id": ORG_ID }, inLanguage: "en" },
+    graph.push(organization(), website(),
       webPage(r, "WebPage", { primaryImageOfPage: founderPhoto, image: founderPhoto }));
   } else {
-    const types: Partial<Record<RouteId, string>> = { about: "AboutPage", leader: "ProfilePage", leadership: "CollectionPage", contact: "ContactPage" };
+    const types: Partial<Record<RouteId, string>> = { about: "AboutPage", leader: "ProfilePage", leadership: "CollectionPage", products: "CollectionPage", contact: "ContactPage" };
     const extra: Record<string, unknown> = { breadcrumb: { "@id": `${absolute(r.path)}#breadcrumb` } };
     const leader = r.leaderSlug ? LEADERS.find((l) => l.slug === r.leaderSlug) : undefined;
     if (leader) {
@@ -246,8 +299,13 @@ export function structuredData(r: RouteMeta): object | null {
       extra.primaryImageOfPage = { "@type": "ImageObject", url: absolute(leaderImage(leader)), ...leaderImageSize(leader), caption: `${leader.member.name}, ${leader.member.role} of SINC` };
     }
     if (r.id === "leadership") extra.mainEntity = { "@type": "ItemList", itemListElement: LEADERS.map((l, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": personId(l) } })) };
+    const product = r.productSlug ? PRODUCTS.find((p) => p.slug === r.productSlug) : undefined;
+    if (product) extra.mainEntity = { "@id": productId(product) };
+    if (r.id === "products") extra.mainEntity = { "@type": "ItemList", name: "SINC products", numberOfItems: PRODUCTS.length, itemListElement: PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: absolute(productPath(p)) })) };
     graph.push(webPage(r, types[r.id] ?? "WebPage", extra), breadcrumb(r), organization());
     if (leader) graph.push(leaderPerson(leader));
+    if (product || r.id === "products") graph.push(website());
+    if (product) graph.push(softwareApplication(product));
     if (r.id === "leadership") LEADERS.forEach((l) => graph.push(leaderPerson(l)));
     if (r.id === "team") TEAM.forEach((m) => graph.push(teamPerson(m)));
   }

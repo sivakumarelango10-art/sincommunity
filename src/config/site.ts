@@ -57,6 +57,7 @@ export const PAGES = [
   { id: "about", path: "/about", label: "About SINC" },
   { id: "leadership", path: "/leadership", label: "Leadership" },
   { id: "team", path: "/team", label: "Meet the team" },
+  { id: "products", path: "/product", label: "Products" },
   { id: "contact", path: "/contact", label: "Contact" },
 ] as const;
 export const LEGAL_PAGES = [
@@ -72,4 +73,10 @@ export const NAV_ITEMS = [
   { id: "team", label: "Our Team" },
 ] as const;
 
-export type NavId = (typeof NAV_ITEMS)[number]["id"] | "about";
+/** Pages in the main navigation, after the home page sections. */
+export const NAV_PAGES = [
+  { id: "products", path: "/product", label: "Products" },
+  { id: "about", path: "/about", label: "About" },
+] as const;
+
+export type NavId = (typeof NAV_ITEMS)[number]["id"] | (typeof NAV_PAGES)[number]["id"];

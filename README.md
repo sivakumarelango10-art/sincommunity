@@ -37,7 +37,7 @@ The same commands work in macOS/Linux terminals.
 | Command | What it does |
 |---|---|
 | `npm run typecheck` | TypeScript check only |
-| `npm run images` | Rebuilds the optimised team photos and logo images from `assets-original\` |
+| `npm run images` | Rebuilds the optimised team photos, logo images and product images from `assets-original\` |
 
 ---
 
@@ -49,6 +49,7 @@ The same commands work in macOS/Linux terminals.
 | Team names, roles, order, founding/team grouping, responsibilities, photo focus | `src/data/team.ts` |
 | Founder profile (bio, vision, responsibilities, verified links; education/experience/achievements appear once filled in) | `src/data/founder.ts` |
 | Leadership profiles (founder, co-founders, founding advisor): page address, summary and biography | `src/data/leadership.ts` (the roles and responsibilities come from `src/data/team.ts`) |
+| Products: names, descriptions, links, features, screenshots, status, search titles. Open questions are marked `TODO(SINC)` | `src/data/products.ts` |
 | Page titles, search descriptions, structured data (JSON-LD) and the list of pages | `src/seo/routes.ts` |
 | Production web address used for canonical links, sitemap and structured data | `SITE_URL` in `src/config/site.ts` |
 | About, Leadership, profile, Team, Contact, Privacy, Terms and 404 pages | `src/pages/` |
@@ -105,6 +106,8 @@ To show the full story again to everyone (for example after changing it), change
 | `/leadership/aaditya-r-m` | Aaditya R M, Founding Advisor |
 | `/founder` | Permanently redirects (308) to `/leadership/elango-s` |
 | `/team` | Meet the SINC team, with responsibilities |
+| `/product` | The official directory of SINC products (`/products` redirects here) |
+| `/product/sinc-app`, `/product/teamsinc`, `/product/sinclearn` | One page per product, generated from `src/data/products.ts` |
 | `/contact` | Instagram, the SINC platform, and the founder's LinkedIn |
 | `/privacy`, `/terms` | Privacy Policy and Terms of Use (written from what the site actually does; review them before relying on them legally) |
 | anything else | The SINC 404 page, served with a real 404 status |
@@ -128,6 +131,12 @@ optional). The profile page and its structured data pick them up automatically; 
 The co-founders' and the advisor's entries come from their résumés. Never add phone numbers, personal email addresses,
 home towns or grades. Only add public profile links (LinkedIn and so on) that the person has confirmed.
 
+To add a product: put its images in `assets-original/products/` (the naming is explained in
+`scripts/build-product-images.mjs`), run `node scripts/build-product-images.mjs`, and add an entry to `src/data/products.ts`.
+The directory, its page, search tags, structured data, sitemap and `llms.txt` follow from that entry. Publish only
+checked details: a field that is left out is not shown, and a product without `githubUrl` is labelled
+"Source code not publicly available". Update `lastUpdated` when the facts change.
+
 To add a page: add it to `ROUTES` in `src/seo/routes.ts`, create its component in `src/pages/`, add it to
 `RoutePage` in `src/App.tsx`, and (if it belongs in the footer) to `PAGES` in `src/config/site.ts`.
 The sitemap updates itself.
@@ -143,6 +152,7 @@ src/
   data/content.ts           all section copy and FAQs
   data/founder.ts           founder profile (verified details only)
   data/leadership.ts        the four leadership profiles (addresses, summaries)
+  data/products.ts          SINC's products (directory and product pages)
   data/profiles.ts          supplied background for co-founders and the advisor (bio, education, projects…)
   seo/routes.ts             pages, titles, descriptions, canonical links, structured data
   seo/llms.ts               llms.txt
@@ -156,6 +166,7 @@ src/
   styles/tokens.css         design tokens
 scripts/
   build-images.mjs          image derivatives (sharp)
+  build-product-images.mjs  product logos, screenshots and share images
   photo-crops.json          per-photo crop configuration
   prerender.mjs             renders every page to its own HTML file, and writes sitemap.xml, robots.txt and llms.txt
 ```

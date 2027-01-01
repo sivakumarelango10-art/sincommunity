@@ -23,6 +23,9 @@ import { LeaderProfilePage } from "./pages/LeaderProfilePage";
 import { LEADERS } from "./data/leadership";
 import { TeamPage } from "./pages/TeamPage";
 import { ContactPage } from "./pages/ContactPage";
+import { ProductsPage } from "./pages/ProductsPage";
+import { ProductPage } from "./pages/ProductPage";
+import { PRODUCTS } from "./data/products";
 import { NotFoundPage, PrivacyPage, TermsPage } from "./pages/LegalPages";
 
 function HomePage() {
@@ -116,6 +119,8 @@ function RoutePage({ route }: { route: RouteMeta }) {
       return leader.member.role === "Founder" ? <FounderPage route={route} /> : <LeaderProfilePage route={route} leader={leader} />;
     }
     case "team": return <TeamPage route={route} />;
+    case "products": return <ProductsPage route={route} />;
+    case "product": return <ProductPage route={route} product={PRODUCTS.find((p) => p.slug === route.productSlug)!} />;
     case "contact": return <ContactPage route={route} />;
     case "privacy": return <PrivacyPage route={route} />;
     case "terms": return <TermsPage route={route} />;

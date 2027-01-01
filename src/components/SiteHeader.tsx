@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { NAV_ITEMS, SITE, type NavId } from "../config/site";
+import { NAV_ITEMS, NAV_PAGES, SITE, type NavId } from "../config/site";
 import { gsap, useGSAP, EASE } from "../motion/gsap";
 import { lockScroll } from "../motion/hooks";
 import { useMotionEnabled } from "../motion/MotionContext";
@@ -169,8 +169,10 @@ export function SiteHeader({ onHome = true, current = null }: HeaderProps) {
               {n.label}
             </a>
           ))}
-          <a href="/about" data-nav="about" className={active === "about" ? "is-active" : undefined}
-            aria-current={active === "about" ? "page" : undefined}>About</a>
+          {NAV_PAGES.map((n) => (
+            <a key={n.id} href={n.path} data-nav={n.id} className={active === n.id ? "is-active" : undefined}
+              aria-current={active === n.id ? "page" : undefined}>{n.label}</a>
+          ))}
           <span className="site-nav__indicator" ref={indicatorRef} aria-hidden="true" />
         </nav>
 
@@ -203,9 +205,11 @@ export function SiteHeader({ onHome = true, current = null }: HeaderProps) {
                 </a>
               </li>
             ))}
-            <li className="mobile-menu__item">
-              <a href="/about"><span className="mobile-menu__num">0{NAV_ITEMS.length + 1}</span>About</a>
-            </li>
+            {NAV_PAGES.map((n, i) => (
+              <li key={n.id} className="mobile-menu__item">
+                <a href={n.path}><span className="mobile-menu__num">0{NAV_ITEMS.length + i + 1}</span>{n.label}</a>
+              </li>
+            ))}
             <li className="mobile-menu__item mobile-menu__actions">
               <a className="btn" href={SITE.links.join} target="_blank" rel="noopener noreferrer">
                 Join SINC <IconArrowUpRight /><span className="sr-only">(opens the SINC platform in a new tab)</span>
